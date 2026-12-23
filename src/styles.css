@@ -544,6 +544,10 @@ h1 span {
   min-width: 0;
 }
 
+.position-table-head__total {
+  text-align: right;
+}
+
 .position-row {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);

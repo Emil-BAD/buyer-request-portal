@@ -402,7 +402,7 @@ function App() {
             <div className="position-table-head__facts">
               <span>Количество</span>
               <span>Цена за ед.</span>
-              <span>Сумма</span>
+              <span className="position-table-head__total">Сумма</span>
               <span>Отгрузка</span>
             </div>
           </div>

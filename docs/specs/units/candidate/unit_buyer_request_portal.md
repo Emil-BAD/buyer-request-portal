@@ -248,7 +248,7 @@ acceptance_item_set:
       Then «Предложение готово» is the current processing step and the buyer is asked to review the available offer
     verification_type: testable
     verification_surface: ui
-    implementation_surface: [src/App.tsx, src/data/request.ts]
+    implementation_surface: src
     verification_method: Manual browser review compares the current step, completed and upcoming steps, and buyer-action text in each demo snapshot.
     pass_condition: The five processing states use the exact labels declared by the promise, and the visible transition order is received → sourcing → offer_ready → fulfillment → completed.
     runnable: no
@@ -269,7 +269,7 @@ acceptance_item_set:
       Then payment is shown as «Счёт ещё не выставлен» and is not inferred from the processing step
     verification_type: testable
     verification_surface: ui
-    implementation_surface: [src/App.tsx, src/data/request.ts]
+    implementation_surface: src
     verification_method: Manual browser review checks processing and payment labels independently for source and received snapshots.
     pass_condition: The source snapshot renders processing as sourcing and payment as unpaid; the received snapshot renders payment as not_issued.
     runnable: no
@@ -290,7 +290,7 @@ acceptance_item_set:
       Then the request number, current processing status, evaluated amount, and next step remain discoverable
     verification_type: testable
     verification_surface: ui
-    implementation_surface: [src/App.tsx, src/data/request.ts]
+    implementation_surface: src
     verification_method: Browser assertions verify the exact training identity and a visual review checks the first-screen information hierarchy.
     pass_condition: The page shows ООО Учебный покупатель, ИНН 0000000000, КПП 000000000, Учебный адрес, дом 0, buyer@example.com, and request number 853933.
     runnable: no
@@ -315,7 +315,7 @@ acceptance_item_set:
       Then both names remain readable and associated with the same position
     verification_type: testable
     verification_surface: ui
-    implementation_surface: [src/App.tsx, src/data/request.ts, data/order.json]
+    implementation_surface: src
     verification_method: Manual browser review compares all 10 visible position states and reconciles the displayed total with the 9 priced source rows.
     pass_condition: Exactly 9 matched rows and 1 pending row are shown; matched line values and ETAs agree with the training data; the evaluated subtotal is 131 786 ₽ and excludes position 10.
     runnable: no
@@ -336,7 +336,7 @@ acceptance_item_set:
       Then the 9 matched positions, 1 pending position, 131 786 ₽ total, and unpaid invoice state are restored without altering source data
     verification_type: testable
     verification_surface: ui
-    implementation_surface: [src/App.tsx, src/data/request.ts]
+    implementation_surface: src
     verification_method: Manual browser review exercises every selector option and compares dependent visible values with the declared snapshot.
     pass_condition: All four snapshots are selectable, the source snapshot is the default, and no snapshot presents the unresolved position as priced or the demo switch as a real order action.
     runnable: no
@@ -357,7 +357,7 @@ acceptance_item_set:
       Then the source PDF is not presented as that snapshot's invoice
     verification_type: testable
     verification_surface: browser_download
-    implementation_surface: [src/App.tsx, public/materials/invoice-demo.pdf]
+    implementation_surface: src
     verification_method: Browser download inspection confirms the public PDF response and compares its content with the supplied training invoice.
     pass_condition: The sourcing snapshot retrieves the actual PDF at /materials/invoice-demo.pdf as invoice-demo.pdf; its DEMO-853933 number and 131 786 ₽ total match the displayed source snapshot.
     runnable: no
@@ -371,7 +371,7 @@ acceptance_item_set:
     description: The request summary, role-relevant information, status indicators, item relationships, and demo selector are readable at 320 px, 360 px, 768 px, and 1440 px widths and at 200% zoom; long product names wrap, status meaning includes text, and the selector and invoice link work by keyboard.
     verification_type: reviewable
     verification_surface: responsive_ui
-    implementation_surface: [src/App.tsx, src/styles.css]
+    implementation_surface: src
     verification_method: Human visual and keyboard review checks representative phone, tablet, and desktop viewports.
     pass_condition: There is no horizontal page scroll at the declared widths; client and supplier names remain readable; status meaning is not color-only; controls are keyboard operable with visible focus; text and controls meet WCAG AA contrast.
     runnable: no
@@ -385,7 +385,7 @@ acceptance_item_set:
     description: Inspection of the application confirms that all visible request data is training data, no account is required, and the demo selector does not submit order, supplier, payment, or fulfillment changes.
     verification_type: inspectable
     verification_surface: application_boundary
-    implementation_surface: [src/App.tsx, src/data/request.ts, README.md]
+    implementation_surface: src
     verification_method: Source and browser inspection confirms static read-only demo behavior and the absence of account and payment flows.
     pass_condition: No real order or payment action is available, no login gate blocks the public demo, and training status is disclosed.
     runnable: no
@@ -410,7 +410,7 @@ acceptance_item_set:
       Then they can find the provisional total, the completeness of supplier matching, and the current request step
     verification_type: reviewable
     verification_surface: role_journeys
-    implementation_surface: [src/App.tsx, src/data/request.ts]
+    implementation_surface: src
     verification_method: Human review follows the three customer-side tasks through shared navigation and confirms that the same training request remains in view.
     pass_condition: Each role can reach its relevant information from the three shared sections; no role selector, separate data copy, or permission system is required to understand the request.
     runnable: no
@@ -424,7 +424,7 @@ acceptance_item_set:
     description: The three request sections share a restrained, document-led B2B visual language that prioritizes status, next action, product relationships, payment facts, and aligned amounts over decoration.
     verification_type: reviewable
     verification_surface: visual_review
-    implementation_surface: [src/App.tsx, src/styles.css]
+    implementation_surface: src
     verification_method: Human visual review compares the overview, offer, and documents sections for hierarchy, consistency, data readability, and meaningful use of emphasis.
     pass_condition: The page has a clear information hierarchy; amounts and product mappings remain easy to scan; decoration does not obscure meaning; pending, payment, and processing states are distinguishable by text.
     runnable: no
@@ -438,7 +438,7 @@ acceptance_item_set:
     description: A reviewer can open the deployed application directly over HTTPS, access the source repository, follow README commands to run and build locally, and follow its publication steps.
     verification_type: reviewable
     verification_surface: public_delivery
-    implementation_surface: ["https://heroic-cat-6f58cf.netlify.app/", "https://github.com/Emil-BAD/buyer-request-portal", README.md]
+    implementation_surface: README.md
     verification_method: Human review opens the public demo and repository and follows the documented local and publication commands.
     pass_condition: The demo requires no login; Netlify publishes dist/ after npm run build; the GitHub repository is reviewer-accessible; README contains the declared stack rationale, npm ci, npm run dev, npm run build, reproducible Netlify publication steps, limitations, no-backend statement, and AI disclosure.
     runnable: no
