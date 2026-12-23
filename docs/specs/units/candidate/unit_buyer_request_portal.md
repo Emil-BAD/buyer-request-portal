@@ -25,6 +25,12 @@ non_behavior_blocks:
 
 Все роли работают с одной заявкой и учебными данными. Это разные задачи в клиентском кабинете, а не отдельные системные права. Сотрудники торговой компании и внутренние операции подбора, продаж или склада не входят в ответственность этой единицы.
 
+### Навигация и визуальное направление
+
+Кабинет остаётся единым контекстом заявки с тремя разделами: «Обзор заявки», «Предложение» и «Документы и оплата». Закупщик ориентируется по этапу и составу предложения, бухгалтер — по реквизитам, статусу оплаты и счёту, согласующий — по полноте предложения и текущей оценке. Общая навигация помогает каждой роли перейти к нужной задаче, не создавая отдельных копий данных или ролевых разрешений.
+
+Выбрано сдержанное направление «коммерческий документ, которому доверяют»: чёткая типографическая иерархия, строгая работа с табличными данными и суммами, спокойная палитра и ограниченные акценты для действия, текущего шага и ожидания. Неподобранная позиция обозначается как ожидание, а не ошибка. Декоративные эффекты не должны отвлекать от состава предложения, итогов и следующего шага; повторяющиеся карточки, тени, градиенты и иконки используются только при ясной смысловой функции.
+
 ### Статусы обработки заявки
 
 Обработка заявки описывает работу с подбором и исполнением заказа. Она не описывает оплату. Публичные названия этапов:
@@ -172,10 +178,12 @@ promises:
     source: [Компоновка и доступность]
     contract:
       invariants:
-        - "At viewport widths from 360 px through 1440 px, the page presents the request details, item relationships, statuses, and actions without horizontal page scrolling."
+        - "At viewport widths of 320, 360, 768, and 1440 px, the page presents the request details, item relationships, statuses, and actions without horizontal page scrolling."
         - "Long client and supplier product names wrap and remain distinguishable without truncation that hides their identity."
         - "Status meaning is available in text and is not conveyed by color alone."
         - "The demo selector and invoice link have accessible names and can be operated by keyboard."
+        - "At 200% zoom, role-relevant content and primary actions remain available without loss of operation."
+        - "Text and interactive controls meet WCAG AA contrast requirements."
 
   - id: buyer_request_portal.prototype_boundary
     summary: Прототип работает как статическое демо и не выполняет реальные операции с заказом или оплатой.
@@ -185,6 +193,29 @@ promises:
         - "Opening or switching a demo snapshot requires no account and performs no write to an order, payment, supplier, or fulfillment system."
         - "The frontend uses training data only and does not claim that a demo scenario changes a real request."
         - "The prototype does not accept or process real payments."
+
+  - id: buyer_request_portal.buyer_role_journeys
+    summary: Закупщик, плательщик и согласующий находят нужную информацию в одном кабинете заявки.
+    source: [Роли клиентской организации, Навигация и визуальное направление]
+    contract:
+      invariants:
+        - "The customer-side roles are purchaser or initiator, payer or accountant, and approver or manager."
+        - "The request overview exposes current processing status, buyer action, provisional amount, and unresolved positions."
+        - "The offer section visibly connects requested and supplier product names and exposes quantities, pricing, totals, and shipping estimates."
+        - "The documents and payment section exposes payer details, payment status independently from processing, and the training invoice when available."
+        - "The three roles use the same request data and shared navigation; the prototype does not introduce authentication or role-based permissions."
+        - "Internal sales, sourcing, warehouse, and administration workflows for the trading company are outside this unit."
+
+  - id: buyer_request_portal.b2b_visual_direction
+    summary: Визуальный язык поддерживает доверие и чтение коммерческих данных.
+    source: [Навигация и визуальное направление]
+    contract:
+      invariants:
+        - "The interface uses a consistent typographic and spacing hierarchy appropriate to a professional B2B request and invoice workflow."
+        - "Amounts and numeric facts are easy to scan and align; product names and supplier mappings remain visibly associated."
+        - "Current status, buyer action, pending matching, and payment meaning remain understandable without color alone."
+        - "Decorative cards, shadows, gradients, and icons do not repeat without a clear grouping or action purpose and do not compete with request data."
+        - "The pending position is styled as an unresolved business state, not as an error or free item."
 
   - id: buyer_request_portal.public_delivery
     summary: Проверяющий может открыть опубликованный прототип, получить исходный код и повторить публикацию по README.
@@ -337,12 +368,12 @@ acceptance_item_set:
   - id: buyer_request_portal.responsive_ui
     promise: buyer_request_portal.responsive_presentation
     source: [Компоновка и доступность]
-    description: The request summary, status indicators, item relationships, and demo selector are readable at 360 px, 768 px, and 1440 px widths; long product names wrap, status meaning includes text, and the selector and invoice link work by keyboard.
+    description: The request summary, role-relevant information, status indicators, item relationships, and demo selector are readable at 320 px, 360 px, 768 px, and 1440 px widths and at 200% zoom; long product names wrap, status meaning includes text, and the selector and invoice link work by keyboard.
     verification_type: reviewable
     verification_surface: responsive_ui
     implementation_surface: [src/App.tsx, src/styles.css]
     verification_method: Human visual and keyboard review checks representative phone, tablet, and desktop viewports.
-    pass_condition: There is no horizontal page scroll at the declared widths; client and supplier names remain readable; status meaning is not color-only; both controls are keyboard operable.
+    pass_condition: There is no horizontal page scroll at the declared widths; client and supplier names remain readable; status meaning is not color-only; controls are keyboard operable with visible focus; text and controls meet WCAG AA contrast.
     runnable: no
     not_runnable_reason: Viewport-specific automated checks are not configured; review the published demo at the declared widths.
     target: responsive request page
@@ -361,6 +392,45 @@ acceptance_item_set:
     not_runnable_reason: No automated boundary checks are configured; inspect the published demo and its static source.
     target: static prototype boundary
     evidence_requirements: [source_inspection, browser_review]
+
+  - id: buyer_request_portal.role_sections
+    promise: buyer_request_portal.buyer_role_journeys
+    source: [Роли клиентской организации, Навигация и визуальное направление]
+    description: |
+      Given a customer-side user acts as a purchaser or initiator
+      When they open the request overview and offer section
+      Then they can find the current processing step, any requested action, supplier matches, and the unresolved position
+
+      Given a customer-side user acts as a payer or accountant
+      When they open documents and payment
+      Then they can find payer details, the payment state, and the available training invoice
+
+      Given a customer-side user acts as an approver or manager
+      When they review the request
+      Then they can find the provisional total, the completeness of supplier matching, and the current request step
+    verification_type: reviewable
+    verification_surface: role_journeys
+    implementation_surface: [src/App.tsx, src/data/request.ts]
+    verification_method: Human review follows the three customer-side tasks through shared navigation and confirms that the same training request remains in view.
+    pass_condition: Each role can reach its relevant information from the three shared sections; no role selector, separate data copy, or permission system is required to understand the request.
+    runnable: no
+    not_runnable_reason: Role journeys require human information-priority review; automated browser checks are not configured.
+    target: role-focused buyer request experience
+    evidence_requirements: [role_journey_review, shared_request_state_review]
+
+  - id: buyer_request_portal.visual_direction
+    promise: buyer_request_portal.b2b_visual_direction
+    source: [Навигация и визуальное направление]
+    description: The three request sections share a restrained, document-led B2B visual language that prioritizes status, next action, product relationships, payment facts, and aligned amounts over decoration.
+    verification_type: reviewable
+    verification_surface: visual_review
+    implementation_surface: [src/App.tsx, src/styles.css]
+    verification_method: Human visual review compares the overview, offer, and documents sections for hierarchy, consistency, data readability, and meaningful use of emphasis.
+    pass_condition: The page has a clear information hierarchy; amounts and product mappings remain easy to scan; decoration does not obscure meaning; pending, payment, and processing states are distinguishable by text.
+    runnable: no
+    not_runnable_reason: The selected art direction requires human visual critique; automated browser checks are not configured.
+    target: document-led B2B visual system
+    evidence_requirements: [visual_review_pass, data_legibility_review]
 
   - id: buyer_request_portal.public_handoff
     promise: buyer_request_portal.public_delivery
