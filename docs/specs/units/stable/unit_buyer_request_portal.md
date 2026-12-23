@@ -29,7 +29,7 @@ non_behavior_blocks:
 
 Кабинет остаётся единым контекстом заявки с тремя разделами: «Обзор заявки», «Предложение» и «Документы и оплата». Закупщик ориентируется по этапу и составу предложения, бухгалтер — по реквизитам, статусу оплаты и счёту, согласующий — по полноте предложения и текущей оценке. Общая навигация помогает каждой роли перейти к нужной задаче, не создавая отдельных копий данных или ролевых разрешений.
 
-Выбрано сдержанное направление «коммерческий документ, которому доверяют»: чёткая типографическая иерархия, строгая работа с табличными данными и суммами, спокойная палитра и ограниченные акценты для действия, текущего шага и ожидания. Неподобранная позиция обозначается как ожидание, а не ошибка. Декоративные эффекты не должны отвлекать от состава предложения, итогов и следующего шага; повторяющиеся карточки, тени, градиенты и иконки используются только при ясной смысловой функции.
+Выбрано сдержанное направление «коммерческий документ, которому доверяют»: чёткая типографическая иерархия, строгая работа с табличными данными и суммами, спокойная палитра и ограниченные акценты для действия, текущего шага и ожидания. На широких экранах подпись и значение суммы в строке предложения выровнены по одному правому краю; остальные подписи и значения также сохраняют общую ось своей колонки. На узких экранах подписи и значения остаются выровнены по левому краю. Неподобранная позиция обозначается как ожидание, а не ошибка. Декоративные эффекты не должны отвлекать от состава предложения, итогов и следующего шага; повторяющиеся карточки, тени, градиенты и иконки используются только при ясной смысловой функции.
 
 ### Статусы обработки заявки
 
@@ -213,6 +213,7 @@ promises:
       invariants:
         - "The interface uses a consistent typographic and spacing hierarchy appropriate to a professional B2B request and invoice workflow."
         - "Amounts and numeric facts are easy to scan and align; product names and supplier mappings remain visibly associated."
+        - "At wide viewport widths, each position's amount label and amount value share a right alignment edge; at narrower widths, both are left-aligned."
         - "Current status, buyer action, pending matching, and payment meaning remain understandable without color alone."
         - "Decorative cards, shadows, gradients, and icons do not repeat without a clear grouping or action purpose and do not compete with request data."
         - "The pending position is styled as an unresolved business state, not as an error or free item."
@@ -421,12 +422,12 @@ acceptance_item_set:
   - id: buyer_request_portal.visual_direction
     promise: buyer_request_portal.b2b_visual_direction
     source: [Навигация и визуальное направление]
-    description: The three request sections share a restrained, document-led B2B visual language that prioritizes status, next action, product relationships, payment facts, and aligned amounts over decoration.
+    description: The three request sections share a restrained, document-led B2B visual language that prioritizes status, next action, product relationships, payment facts, and aligned amounts over decoration. For wide offer rows, the «Сумма» label and amount value share the same right edge; on narrow layouts both align left.
     verification_type: reviewable
     verification_surface: visual_review
     implementation_surface: src
     verification_method: Human visual review compares the overview, offer, and documents sections for hierarchy, consistency, data readability, and meaningful use of emphasis.
-    pass_condition: The page has a clear information hierarchy; amounts and product mappings remain easy to scan; decoration does not obscure meaning; pending, payment, and processing states are distinguishable by text.
+    pass_condition: The page has a clear information hierarchy; amounts and product mappings remain easy to scan; each offer row aligns the «Сумма» label with its value at one right edge on wide layouts and keeps both left-aligned on narrow layouts; decoration does not obscure meaning; pending, payment, and processing states are distinguishable by text.
     runnable: no
     not_runnable_reason: The selected art direction requires human visual critique; automated browser checks are not configured.
     target: document-led B2B visual system

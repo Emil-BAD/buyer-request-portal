@@ -663,6 +663,10 @@ h1 span {
   white-space: nowrap;
 }
 
+.position-fact--total dt {
+  text-align: right;
+}
+
 .position-state {
   display: flex;
   grid-column: 1 / -1;
@@ -949,6 +953,10 @@ h1 span {
   }
 
   .position-fact--total dd {
+    text-align: left;
+  }
+
+  .position-fact--total dt {
     text-align: left;
   }
 }

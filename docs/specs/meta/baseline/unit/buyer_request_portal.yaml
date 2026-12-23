@@ -1,6 +1,6 @@
 kind: unit
 name: buyer_request_portal
-timestamp: 2026-12-23T15:58:17Z
+timestamp: 2026-12-23T16:41:31Z
 surfaces:
   - path: "src"
     entries:
@@ -44,7 +44,7 @@ surfaces:
             start: 1
             end: 9
       - path: "src/styles.css"
-        hash: "1d08efc9934837d65674daf68a6d7b955962af4fb46cf2f8dfa3550cfc50dad4"
+        hash: "227671ea55d6e667ace295e151055b01ac2d2345158e163afb11e29bf11e4b11"
         chunker: "buzhash-v1"
         chunks:
           - cid: "sha256:7aa14b33e489331aee17d54601a3774cfa5d9315f8b5f4c190571478db8d0196"
@@ -62,27 +62,27 @@ surfaces:
           - cid: "sha256:68a5b6c8acdcc7564caebe09cc005e69bd76ca5bee3d611c066d3f78e60636f0"
             start: 482
             end: 575
-          - cid: "sha256:9580c1985c0c07674d9c66bc9af7f58f1285dcad98fe448dfecbc6e759c9e233"
+          - cid: "sha256:f66d73eefececeb7322f79aad8d9008183cbd6d9380b41cc6e1257e1b3201596"
             start: 575
-            end: 669
+            end: 673
           - cid: "sha256:567ee0ff2a57e4f81a87b934789583f92d2beef8a0e3517976ec347bbcc107d2"
-            start: 669
-            end: 720
+            start: 673
+            end: 724
           - cid: "sha256:a9972f1d6154e87b13af86781ae92a70ed94c6320a0e827a637156d635dd1690"
-            start: 720
-            end: 822
-          - cid: "sha256:1768bf340a76f75a618c7f014ddeeff225efaf565a1d961a997dbb77d6bdbd82"
-            start: 822
-            end: 963
+            start: 724
+            end: 826
+          - cid: "sha256:d98a66a95263f7da8fa61a1485c86b1ce0d08698f0f89ffc03267c726f31a937"
+            start: 826
+            end: 971
           - cid: "sha256:f920a9b636d8e59f36635fe290134b729f05d1432730219f5042c5fe980c87e0"
-            start: 963
-            end: 1114
+            start: 971
+            end: 1122
           - cid: "sha256:8ca314e9689abbf9608d4ced788f1bf428f14fbcce6c91b95d20dd90b50d29cb"
-            start: 1114
-            end: 1163
+            start: 1122
+            end: 1171
           - cid: "sha256:15efb5cf53956404e73aa693b611d4c2497464b2a64f4d11a529b384cd0b34b0"
-            start: 1163
-            end: 1196
+            start: 1171
+            end: 1204
       - path: "src/vite-env.d.ts"
         hash: "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
         chunker: "buzhash-v1"

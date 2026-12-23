@@ -2,7 +2,7 @@ unit: buyer_request_portal
 layer: stable
 promises:
     - id: buyer_request_portal.b2b_visual_direction
-      fingerprint: sha256:994a00a5299672f51f5fbf4218a3fb4cdacb0dab0a368d2b0de86d06a276b067
+      fingerprint: sha256:dcbb18f199d9b15c457bb9c2122f90a300da2d2a893ea48a105c65277b27e320
     - id: buyer_request_portal.buyer_role_journeys
       fingerprint: sha256:571cb6b60f702cdac22955167965451d27a1c7e40e9b34a52af271651191bcac
     - id: buyer_request_portal.demo_snapshots
@@ -26,10 +26,10 @@ promises:
 source_pins:
     - id: buyer_request_portal.b2b_visual_direction
       anchor: Навигация и визуальное направление
-      cid: sha256:3bcc79fc68c0cc6f32aab2412150d2639440f7bf9e05a7c81ed082f49384cd52
+      cid: sha256:ee64170fd94ba65fd5b06dc25ee72ff95ed63c3684fa3d75b64a7daf8124ba9f
     - id: buyer_request_portal.buyer_role_journeys
       anchor: Навигация и визуальное направление
-      cid: sha256:3bcc79fc68c0cc6f32aab2412150d2639440f7bf9e05a7c81ed082f49384cd52
+      cid: sha256:ee64170fd94ba65fd5b06dc25ee72ff95ed63c3684fa3d75b64a7daf8124ba9f
     - id: buyer_request_portal.buyer_role_journeys
       anchor: Роли клиентской организации
       cid: sha256:99ab9ab42990e1f03dd06f905829c98561d7eb522a834db6d6d77a544620b126
