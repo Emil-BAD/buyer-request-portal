@@ -260,7 +260,7 @@ acceptance_item_set:
     promise: buyer_request_portal.payment_lifecycle
     source: [Оплата]
     description: |
-      Given the source request snapshot has an available invoice and paymentStatus unpaid
+      Given the source request snapshot has an available invoice that is awaiting payment
       When the buyer opens the request page
       Then the page separately shows «Подбираем товары» and «Ожидает оплаты»
 
