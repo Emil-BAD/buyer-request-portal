@@ -1,0 +1,62 @@
+unit: buyer_request_portal
+layer: stable
+promises:
+    - id: buyer_request_portal.b2b_visual_direction
+      fingerprint: sha256:994a00a5299672f51f5fbf4218a3fb4cdacb0dab0a368d2b0de86d06a276b067
+    - id: buyer_request_portal.buyer_role_journeys
+      fingerprint: sha256:571cb6b60f702cdac22955167965451d27a1c7e40e9b34a52af271651191bcac
+    - id: buyer_request_portal.demo_snapshots
+      fingerprint: sha256:20d3658022cdafa7d7523cdc7adbcd342e94abdcf2a29d6f572c76e0201932c0
+    - id: buyer_request_portal.invoice_download
+      fingerprint: sha256:5bb0883649c583d4596e0eb8f9ad26abf4c400f3d0ed58c595a7938f1192955b
+    - id: buyer_request_portal.payment_lifecycle
+      fingerprint: sha256:009c4d510345f178ed7fe8056b20749cc39e92b491c3b34ea691af0ad99a3129
+    - id: buyer_request_portal.processing_lifecycle
+      fingerprint: sha256:ac9ba913cdc70efa7032468109c3e3e066ff6321d81dc826d2c5bf04b3c85ab2
+    - id: buyer_request_portal.prototype_boundary
+      fingerprint: sha256:a96dcd44388d2550e98227b98d817565d3dccfd787438727d3e320e7aca96a15
+    - id: buyer_request_portal.public_delivery
+      fingerprint: sha256:e3d928ae899ca949649fed0cbcef7ab5414f25dfa40710282b051f297af51d21
+    - id: buyer_request_portal.quoted_positions
+      fingerprint: sha256:d820977ba3ec298418bf6a8854bc33229df021345617b14c4c147bc9abb34867
+    - id: buyer_request_portal.request_summary
+      fingerprint: sha256:6e7ea75b459bc8011bc6b57a0a3fde54a94ebf7d369142ccd70e24ff8b83a99f
+    - id: buyer_request_portal.responsive_presentation
+      fingerprint: sha256:20fcfbeeedfc2496a805a2c278e0f0ea29ef40747a99a9c8d5d9455c12246fca
+source_pins:
+    - id: buyer_request_portal.b2b_visual_direction
+      anchor: Навигация и визуальное направление
+      cid: sha256:3bcc79fc68c0cc6f32aab2412150d2639440f7bf9e05a7c81ed082f49384cd52
+    - id: buyer_request_portal.buyer_role_journeys
+      anchor: Навигация и визуальное направление
+      cid: sha256:3bcc79fc68c0cc6f32aab2412150d2639440f7bf9e05a7c81ed082f49384cd52
+    - id: buyer_request_portal.buyer_role_journeys
+      anchor: Роли клиентской организации
+      cid: sha256:99ab9ab42990e1f03dd06f905829c98561d7eb522a834db6d6d77a544620b126
+    - id: buyer_request_portal.demo_snapshots
+      anchor: Демо-сценарии
+      cid: sha256:c4600c15bd6fdacacc9979b3e282c7fb0fc042e7403b18d7339587f1a0a93922
+    - id: buyer_request_portal.invoice_download
+      anchor: Учебный счёт
+      cid: sha256:52e37f3066ce8f5cb283cfcb878e73b91103e7abb5eaa70e4e3cbc9bbe945dcf
+    - id: buyer_request_portal.payment_lifecycle
+      anchor: Оплата
+      cid: sha256:530696d7967be083eb1c9a6261f3275df2b8c25430cd80eb08e7ab86a9d265d8
+    - id: buyer_request_portal.processing_lifecycle
+      anchor: Статусы обработки заявки
+      cid: sha256:049320d1ef54747192f699159ad9a62a730689b75410d27967b0ff0be35efac8
+    - id: buyer_request_portal.prototype_boundary
+      anchor: Границы прототипа
+      cid: sha256:4d4f5a0ce5a5ee24502970be9a4f58bac66a182701915d9bae27ed414b9da4ac
+    - id: buyer_request_portal.public_delivery
+      anchor: Доставка и README
+      cid: sha256:e2aca8f02f8dc7a821e433e6b55d738f6f47730d57a166d8e4023fe039ac711e
+    - id: buyer_request_portal.quoted_positions
+      anchor: Позиции заявки и итог
+      cid: sha256:b7e042490fb24f67c40fed08086e72cad422725b71a687e14d3f891ee0a2623f
+    - id: buyer_request_portal.request_summary
+      anchor: Ответственность
+      cid: sha256:07641adf328fb53f656b9b4e21a05fe9a6cb0f3bf7e23752dd1e59d92723b849
+    - id: buyer_request_portal.responsive_presentation
+      anchor: Компоновка и доступность
+      cid: sha256:6c570efdf58b377c0700e5e7292a5a8342fb244c5d0707cc9d7c85ab4a69ad6a

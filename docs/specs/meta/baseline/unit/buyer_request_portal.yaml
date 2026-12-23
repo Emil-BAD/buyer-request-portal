@@ -1,0 +1,110 @@
+kind: unit
+name: buyer_request_portal
+timestamp: 2026-12-23T15:58:17Z
+surfaces:
+  - path: "src"
+    entries:
+      - path: "src/App.tsx"
+        hash: "c72afe540e9e9ba1d364e4778b3753f524b528c12ad76b6dd6425e72e1666176"
+        chunker: "buzhash-v1"
+        chunks:
+          - cid: "sha256:9b18d28efd05524afe2f3dd703a9bb50969f3b76d0b257be1bc85bd9e5c54d8e"
+            start: 1
+            end: 55
+          - cid: "sha256:db288d1dd31dd87d8ad01407a8370362943b248713243d3b8fc85c6ceb16d909"
+            start: 55
+            end: 197
+          - cid: "sha256:25ae8dd2cbe084049b05e5794e3ee1bc35c823c7cbc1eaf6d352b0e70081b164"
+            start: 197
+            end: 227
+          - cid: "sha256:11b8317e1c2bf6e3d1a83c9c7ca4c1125954b708aab6fe9426ac97cd20eb9cf6"
+            start: 227
+            end: 278
+          - cid: "sha256:829a0ec80c7e1bd5eb77f456edb0c5f2717b64c6a46c29ee0c8b3f68c4b78f6a"
+            start: 278
+            end: 367
+          - cid: "sha256:0a2c5dbfa470854927ee7521a5fc0a3a18ab37d1fbed06a00bced5a03b9c61e5"
+            start: 367
+            end: 484
+      - path: "src/data/request.ts"
+        hash: "f769429b2e2d1fb8ca606362179421bc755745d12fd2b60d89fac8a5355c152b"
+        chunker: "buzhash-v1"
+        chunks:
+          - cid: "sha256:b0ff3f135a1c34f6d17d5770e2670d00e7f93a3a3d6468620cc751ea975a6a5f"
+            start: 1
+            end: 48
+          - cid: "sha256:51b863220640aecb95fbccefd91f783ac508c1ecb36b8f752b14c4857275bfd3"
+            start: 48
+            end: 148
+      - path: "src/main.tsx"
+        hash: "baab30d3b2f0d1807e422150c42312ef474d13991e923b4715d264e0947d52eb"
+        chunker: "buzhash-v1"
+        chunks:
+          - cid: "sha256:baab30d3b2f0d1807e422150c42312ef474d13991e923b4715d264e0947d52eb"
+            start: 1
+            end: 9
+      - path: "src/styles.css"
+        hash: "1d08efc9934837d65674daf68a6d7b955962af4fb46cf2f8dfa3550cfc50dad4"
+        chunker: "buzhash-v1"
+        chunks:
+          - cid: "sha256:7aa14b33e489331aee17d54601a3774cfa5d9315f8b5f4c190571478db8d0196"
+            start: 1
+            end: 21
+          - cid: "sha256:d75ca016e78b3271cb4fe4182fd6b6ca0857f06fe57ae99cf1665607d290c662"
+            start: 21
+            end: 324
+          - cid: "sha256:d6c296a6a10ad8dbc7b1fb27b143fa24934725c25712b91434b7431919c2e4ea"
+            start: 324
+            end: 367
+          - cid: "sha256:98e5c2c3747d01d2817f430f2822979c9d520f2e742850c5397c8f9d5da2db43"
+            start: 367
+            end: 482
+          - cid: "sha256:68a5b6c8acdcc7564caebe09cc005e69bd76ca5bee3d611c066d3f78e60636f0"
+            start: 482
+            end: 575
+          - cid: "sha256:9580c1985c0c07674d9c66bc9af7f58f1285dcad98fe448dfecbc6e759c9e233"
+            start: 575
+            end: 669
+          - cid: "sha256:567ee0ff2a57e4f81a87b934789583f92d2beef8a0e3517976ec347bbcc107d2"
+            start: 669
+            end: 720
+          - cid: "sha256:a9972f1d6154e87b13af86781ae92a70ed94c6320a0e827a637156d635dd1690"
+            start: 720
+            end: 822
+          - cid: "sha256:1768bf340a76f75a618c7f014ddeeff225efaf565a1d961a997dbb77d6bdbd82"
+            start: 822
+            end: 963
+          - cid: "sha256:f920a9b636d8e59f36635fe290134b729f05d1432730219f5042c5fe980c87e0"
+            start: 963
+            end: 1114
+          - cid: "sha256:8ca314e9689abbf9608d4ced788f1bf428f14fbcce6c91b95d20dd90b50d29cb"
+            start: 1114
+            end: 1163
+          - cid: "sha256:15efb5cf53956404e73aa693b611d4c2497464b2a64f4d11a529b384cd0b34b0"
+            start: 1163
+            end: 1196
+      - path: "src/vite-env.d.ts"
+        hash: "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+        chunker: "buzhash-v1"
+        chunks:
+          - cid: "sha256:65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+            start: 1
+            end: 1
+  - path: "README.md"
+    entries:
+      - path: "README.md"
+        hash: "634fdbce91afa307e552fa1c687bbe9e2ef905c15598c04905a3232285e9d8c5"
+        chunker: "buzhash-v1"
+        chunks:
+          - cid: "sha256:c9df7125285749f71cfaf53df61e8f0903cd024f9547b650d6229e6f3d89c6d2"
+            start: 1
+            end: 34
+          - cid: "sha256:0093870657d88d39182e0811baa82fc5ccea1293ec87b2ef774e1ca0172a1aca"
+            start: 34
+            end: 45
+          - cid: "sha256:f856e4c7a2bde89423c4d149981e9ba546ea0ddad9b1e2a236c01a74feaf058d"
+            start: 45
+            end: 50
+          - cid: "sha256:410cea41ec99b603bfb78ed5d5bd608a7cebb1e2c1f6951a4d283e965dadcb7f"
+            start: 50
+            end: 58
