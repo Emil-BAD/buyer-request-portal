@@ -1,0 +1,21 @@
+specflow/
+
+.tmp/
+
+/meta/
+
+.claude-plugin/
+
+.opencode/
+
+.agents/
+
+.codex/hooks.json
+
+hooks/hooks.json
+
+# Node and Vite build output
+node_modules/
+dist/
+*.local
+npm-debug.log*
