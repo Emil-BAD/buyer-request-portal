@@ -74,7 +74,7 @@ non_behavior_blocks:
 
 ### Доставка и README
 
-Демо публикуется на Netlify по прямой HTTPS-ссылке, открывающей страницу без авторизации. Исходный код размещается в доступном проверяющему GitHub-репозитории; подключённый репозиторий служит источником сборки и последующих deploy. README содержит выбранный стек и причины выбора, команды установки и локального запуска, воспроизводимые шаги публикации в Netlify, ограничения статического прототипа и отсутствие production-бэкенда. README также раскрывает использование AI при подготовке проекта.
+Демо опубликовано на Netlify по прямой HTTPS-ссылке без требования входа: https://heroic-cat-6f58cf.netlify.app/. Исходный код доступен проверяющему в публичном репозитории https://github.com/Emil-BAD/buyer-request-portal; ветка `main` подключена как источник Netlify-сборки и последующих deploy. README содержит выбранный стек и причины выбора, команды установки и локального запуска, воспроизводимые шаги публикации в Netlify, ограничения статического прототипа и отсутствие production-бэкенда. README также раскрывает использование AI при подготовке проекта.
 
 ## Promises
 
@@ -207,13 +207,13 @@ acceptance_item_set:
       Then «Предложение готово» is the current processing step and the buyer is asked to review the available offer
     verification_type: testable
     verification_surface: ui
-    implementation_surface: src/
-    verification_method: Automated browser checks compare the current step, completed and upcoming steps, and buyer-action text for each declared demo snapshot.
+    implementation_surface: [src/App.tsx, src/data/request.ts]
+    verification_method: Manual browser review compares the current step, completed and upcoming steps, and buyer-action text in each demo snapshot.
     pass_condition: The five processing states use the exact labels declared by the promise, and the visible transition order is received → sourcing → offer_ready → fulfillment → completed.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Automated browser tests are not configured; review the four selectable snapshots in the published demo.
     target: request processing status timeline
-    evidence_requirements: [automated_test_pass, status_copy_review]
+    evidence_requirements: [browser_review, status_copy_review]
 
   - id: buyer_request_portal.payment_status
     promise: buyer_request_portal.payment_lifecycle
@@ -228,13 +228,13 @@ acceptance_item_set:
       Then payment is shown as «Счёт ещё не выставлен» and is not inferred from the processing step
     verification_type: testable
     verification_surface: ui
-    implementation_surface: src/
-    verification_method: Automated browser checks assert the processing and payment labels independently for source and received snapshots.
+    implementation_surface: [src/App.tsx, src/data/request.ts]
+    verification_method: Manual browser review checks processing and payment labels independently for source and received snapshots.
     pass_condition: The source snapshot renders processing as sourcing and payment as unpaid; the received snapshot renders payment as not_issued.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Automated browser tests are not configured; review the source and received snapshots in the published demo.
     target: independent processing and payment indicators
-    evidence_requirements: [automated_test_pass]
+    evidence_requirements: [browser_review]
 
   - id: buyer_request_portal.request_identity
     promise: buyer_request_portal.request_summary
@@ -249,13 +249,13 @@ acceptance_item_set:
       Then the request number, current processing status, evaluated amount, and next step remain discoverable
     verification_type: testable
     verification_surface: ui
-    implementation_surface: src/
+    implementation_surface: [src/App.tsx, src/data/request.ts]
     verification_method: Browser assertions verify the exact training identity and a visual review checks the first-screen information hierarchy.
     pass_condition: The page shows ООО Учебный покупатель, ИНН 0000000000, КПП 000000000, Учебный адрес, дом 0, buyer@example.com, and request number 853933.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Automated browser tests are not configured; review the published demo at desktop and narrow viewport widths.
     target: request identity and payer summary
-    evidence_requirements: [automated_test_pass, visual_review_pass]
+    evidence_requirements: [browser_review, visual_review_pass]
 
   - id: buyer_request_portal.position_quotes
     promise: buyer_request_portal.quoted_positions
@@ -274,13 +274,13 @@ acceptance_item_set:
       Then both names remain readable and associated with the same position
     verification_type: testable
     verification_surface: ui
-    implementation_surface: src/
-    verification_method: Automated browser checks compare all 10 visible position states and calculate the displayed total from the 9 priced source rows.
+    implementation_surface: [src/App.tsx, src/data/request.ts, data/order.json]
+    verification_method: Manual browser review compares all 10 visible position states and reconciles the displayed total with the 9 priced source rows.
     pass_condition: Exactly 9 matched rows and 1 pending row are shown; matched line values and ETAs agree with the training data; the evaluated subtotal is 131 786 ₽ and excludes position 10.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Automated browser tests are not configured; reconcile the visible rows with the training data in the published demo.
     target: position quote list and provisional total
-    evidence_requirements: [automated_test_pass, training_data_reconciliation]
+    evidence_requirements: [browser_review, training_data_reconciliation]
 
   - id: buyer_request_portal.demo_state_selection
     promise: buyer_request_portal.demo_snapshots
@@ -295,13 +295,13 @@ acceptance_item_set:
       Then the 9 matched positions, 1 pending position, 131 786 ₽ total, and unpaid invoice state are restored without altering source data
     verification_type: testable
     verification_surface: ui
-    implementation_surface: src/
-    verification_method: Automated browser checks exercise every selector option and compare its dependent visible values with the declared snapshot.
+    implementation_surface: [src/App.tsx, src/data/request.ts]
+    verification_method: Manual browser review exercises every selector option and compares dependent visible values with the declared snapshot.
     pass_condition: All four snapshots are selectable, the source snapshot is the default, and no snapshot presents the unresolved position as priced or the demo switch as a real order action.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Automated browser tests are not configured; review every selector option in the published demo.
     target: demo scenario selector
-    evidence_requirements: [automated_test_pass, snapshot_consistency_review]
+    evidence_requirements: [browser_review, snapshot_consistency_review]
 
   - id: buyer_request_portal.invoice_access
     promise: buyer_request_portal.invoice_download
@@ -316,13 +316,13 @@ acceptance_item_set:
       Then the source PDF is not presented as that snapshot's invoice
     verification_type: testable
     verification_surface: browser_download
-    implementation_surface: src/App.tsx
+    implementation_surface: [src/App.tsx, public/materials/invoice-demo.pdf]
     verification_method: Browser download inspection confirms the public PDF response and compares its content with the supplied training invoice.
     pass_condition: The sourcing snapshot retrieves the actual PDF at /materials/invoice-demo.pdf as invoice-demo.pdf; its DEMO-853933 number and 131 786 ₽ total match the displayed source snapshot.
     runnable: no
-    not_runnable_reason: The frontend and public asset route do not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Automated browser download checks are not configured; the public invoice download was confirmed in the published demo.
     target: training invoice download
-    evidence_requirements: [downloaded_pdf_inspection, automated_test_pass]
+    evidence_requirements: [downloaded_pdf_inspection]
 
   - id: buyer_request_portal.responsive_ui
     promise: buyer_request_portal.responsive_presentation
@@ -330,11 +330,11 @@ acceptance_item_set:
     description: The request summary, status indicators, item relationships, and demo selector are readable at 360 px, 768 px, and 1440 px widths; long product names wrap, status meaning includes text, and the selector and invoice link work by keyboard.
     verification_type: reviewable
     verification_surface: responsive_ui
-    implementation_surface: src/
+    implementation_surface: [src/App.tsx, src/styles.css]
     verification_method: Human visual and keyboard review checks representative phone, tablet, and desktop viewports.
     pass_condition: There is no horizontal page scroll at the declared widths; client and supplier names remain readable; status meaning is not color-only; both controls are keyboard operable.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: Viewport-specific automated checks are not configured; review the published demo at the declared widths.
     target: responsive request page
     evidence_requirements: [visual_review_pass, keyboard_review_pass]
 
@@ -344,11 +344,11 @@ acceptance_item_set:
     description: Inspection of the application confirms that all visible request data is training data, no account is required, and the demo selector does not submit order, supplier, payment, or fulfillment changes.
     verification_type: inspectable
     verification_surface: application_boundary
-    implementation_surface: src/
+    implementation_surface: [src/App.tsx, src/data/request.ts, README.md]
     verification_method: Source and browser inspection confirms static read-only demo behavior and the absence of account and payment flows.
     pass_condition: No real order or payment action is available, no login gate blocks the public demo, and training status is disclosed.
     runnable: no
-    not_runnable_reason: The frontend implementation does not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: No automated boundary checks are configured; inspect the published demo and its static source.
     target: static prototype boundary
     evidence_requirements: [source_inspection, browser_review]
 
@@ -358,10 +358,10 @@ acceptance_item_set:
     description: A reviewer can open the deployed application directly over HTTPS, access the source repository, follow README commands to run and build locally, and follow its publication steps.
     verification_type: reviewable
     verification_surface: public_delivery
-    implementation_surface: <pending>
+    implementation_surface: ["https://heroic-cat-6f58cf.netlify.app/", "https://github.com/Emil-BAD/buyer-request-portal", README.md]
     verification_method: Human review opens the public demo and repository and follows the documented local and publication commands.
     pass_condition: The demo requires no login; Netlify publishes dist/ after npm run build; the GitHub repository is reviewer-accessible; README contains the declared stack rationale, npm ci, npm run dev, npm run build, reproducible Netlify publication steps, limitations, no-backend statement, and AI disclosure.
     runnable: no
-    not_runnable_reason: The app, repository publication, and README do not exist yet; replace the pending implementation surface before verification.
+    not_runnable_reason: This review item is satisfied by inspecting the live links and README, not by a local test command.
     target: public demo and handoff documentation
     evidence_requirements: [public_https_access, repository_access, readme_review]

@@ -2,6 +2,11 @@
 
 Статический фронтенд-прототип для просмотра учебной заявки торговой компании: этап обработки, отдельное состояние оплаты, сопоставление позиций с предложениями поставщиков, текущая стоимость и учебный PDF-счёт.
 
+## Опубликованные материалы
+
+- Демо: [heroic-cat-6f58cf.netlify.app](https://heroic-cat-6f58cf.netlify.app/)
+- Исходный код: [Emil-BAD/buyer-request-portal](https://github.com/Emil-BAD/buyer-request-portal)
+
 ## Запуск локально
 
 Требуются Node.js и npm.
@@ -34,11 +39,11 @@ npm run build
 
 Проект настроен для Netlify: команда сборки — `npm run build`, каталог публикации — `dist/`. Эти параметры также записаны в `netlify.toml`; они соответствуют [инструкции Netlify для Vite](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/).
 
-1. Создайте доступный проверяющему GitHub-репозиторий и отправьте в него исходный код.
-2. В Netlify выберите добавление проекта из Git, подключите GitHub и выберите репозиторий.
-3. Проверьте настройки: build command `npm run build`, publish directory `dist`.
-4. Запустите deploy и откройте выданную Netlify HTTPS-ссылку в приватном окне браузера. Проверяющему не должен требоваться вход в аккаунт.
-5. При последующих push в подключённую ветку Netlify повторяет сборку и публикацию.
+1. Создайте публичный GitHub-репозиторий и отправьте исходный код в ветку `main`.
+2. В Netlify выберите **Add new project → Import an existing project → GitHub**, разрешите Netlify доступ только к нужному репозиторию и выберите его.
+3. Оставьте ветку `main`, build command `npm run build` и publish directory `dist`.
+4. Запустите deploy и откройте выданную Netlify HTTPS-ссылку без входа в аккаунт.
+5. Последующие `git push origin main` запускают новую сборку и публикацию.
 
 Альтернативная публикация через Netlify CLI описана в [руководстве Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/). Для любого выбранного способа итоговая прямая HTTPS-ссылка и доступ к GitHub-репозиторию должны оставаться открытыми проверяющему.
 
